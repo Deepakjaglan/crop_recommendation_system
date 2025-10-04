@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Home - Crop Prediction</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/414/414927.png" type="image/png"> <!-- Agriculture Icon -->
+    <style>
+        /* Body and background image */
+        body {
+            background: url('../static/images/background.jpg') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* Overlay for readability */
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.35); /* semi-transparent overlay */
+            z-index: 0;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(41, 128, 185, 0.9);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+
+        header h3 {
+            margin: 0;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        header nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        header nav a:hover {
+            text-decoration: underline;
+        }
+
+        /* Center welcome box */
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.95); /* slightly transparent white */
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
+            text-align: center;
+            max-width: 700px;
+            width: 100%;
+            margin: 80px auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-box h1 {
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .welcome-box p {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .welcome-box img {
+            width: 50%;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        /* Buttons */
+        .btn-custom {
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 12px 30px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background-color: #2980b9;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background-color: #1c5980;
+            transform: scale(1.05);
+        }
+
+        .btn-success {
+            background-color: #27ae60;
+            border: none;
+        }
+
+        .btn-success:hover {
+            background-color: #1e8449;
+            transform: scale(1.05);
+        }
+
+        /* Footer */
+        footer {
+            background-color: rgba(44, 62, 80, 0.9);
+            color: white;
+            padding: 20px 30px;
+            text-align: center;
+            margin-top: auto;
+            box-shadow: 0 -4px 8px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+      
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h3>
+            <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" width="35" alt="Agriculture Icon">
+            Crop Prediction System
+        </h3>
+        <nav>
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        </nav>
+    </header>
+
+    <!-- Main Welcome Box -->
+    <div class="welcome-box">
+        <!-- Single Agriculture Image -->
+        <img src="../static/images/wheat.jpg" alt="High-Quality Agriculture Image">
+        
+        <h1>🌱 Welcome to Crop Prediction System</h1>
+        <p>Login or Register to continue and explore crop recommendations.</p>
+        
+        <div class="d-flex justify-content-center gap-3 mb-3">
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-custom">Login</a>
+            <a href="{{ url_for('register') }}" class="btn btn-success btn-custom">Register</a>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                <div class="container mt-3">
+                {% for message in messages %}
+                    <div class="alert alert-info alert-dismissible fade show" role="alert">
+                    {{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+                </div>
+            {% endif %}
+            {% endwith %}
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 Crop Prediction | All Rights Reserved
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
