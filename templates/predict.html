@@ -3,177 +3,717 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Crop Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crop Prediction | Smart Agriculture</title>
+
+    <!-- Bootstrap -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
         body {
-            /* Background image */
-            background: url('{{ url_for("static", filename="images/background_predict.jpg") }}') no-repeat center center fixed;
-            background-size: cover;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Segoe UI', sans-serif;
+            background:linear-gradient(rgba(0, 70, 0, .65), rgba(0, 70, 0, .65)),
+            url("{{ url_for('static', filename='images/background_predict.jpg') }}") center/cover fixed no-repeat;
             min-height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+        }
+
+        /* Top Navbar */
+
+        .navbar {
+            background: #14532d;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: #fff !important;
+            font-weight: 600;
+        }
+
+        .logout-btn {
+            border-radius: 20px;
+        }
+
+        /* Dashboard */
+
+        .dashboard {
+            max-width: 1100px;
+            margin: 35px auto;
+            background: #fff;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, .3);
+        }
+
+        .dashboard-header {
+            background: linear-gradient(90deg, #14532d, #22c55e);
+            color: white;
             padding: 30px;
         }
 
-        /* Main Card */
-        .prediction-card {
-            background: #fff;
-            padding: 35px;
-            border-radius: 15px;
-            box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.15);
-            max-width: 650px;
-            width: 100%;
-        }
-
-        /* Title */
-        .prediction-card h2 {
+        .dashboard-header h2 {
             font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 20px;
         }
 
-        .prediction-card h3 {
-            color: #16a085;
+        .dashboard-header p {
+            margin-bottom: 0;
+            opacity: .95;
+        }
+
+        /* Info Cards */
+
+        .info-card {
+            border: none;
+            border-left: 5px solid #16a34a;
+            border-radius: 15px;
+            background: #f0fdf4;
+            transition: .3s;
+            height: 100%;
+        }
+
+        .info-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, .15);
+        }
+
+        .info-card i {
+            color: #16a34a;
+            font-size: 30px;
+        }
+
+        /* Form */
+
+        .section-title {
+            color: #166534;
+            font-weight: 700;
+        }
+
+        label {
             font-weight: 600;
-            margin-bottom: 15px;
+            color: #14532d;
+            margin-bottom: 6px;
         }
 
-        /* Inputs */
         .form-control {
-            border-radius: 8px;
             padding: 12px;
-            border: 1px solid #ddd;
-            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 12px;
+            border: 1px solid #cbd5e1;
         }
 
         .form-control:focus {
-            border-color: #27ae60;
-            box-shadow: 0 0 8px rgba(39, 174, 96, 0.3);
+            border-color: #16a34a;
+            box-shadow: 0 0 8px rgba(22, 163, 74, .3);
         }
 
-        /* Button */
-        .btn-primary {
-            background-color: #27ae60;
+        .input-group-text {
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 12px 0 0 12px;
+        }
+
+        /* Buttons */
+
+        .btn-predict {
+            background: #16a34a;
+            color: white;
+            font-weight: 600;
             border: none;
             padding: 12px;
-            font-weight: 600;
-            border-radius: 8px;
-            transition: transform 0.2s ease, background-color 0.3s ease;
-            width: 100%;
-        }
-
-        .btn-primary:hover {
-            background-color: #1e8449;
-            transform: scale(1.05);
-        }
-
-        /* Logout button */
-        .btn-danger {
-            border-radius: 8px;
-        }
-
-        /* Result Alert */
-        .result-box {
-            margin-top: 25px;
-            text-align: center;
-            padding: 20px;
             border-radius: 12px;
-            background: #e8f9f3;
-            border: 2px solid #27ae60;
-            font-size: 1.2rem;
-            font-weight: 600;
-            color: #27ae60;
-            box-shadow: 0 5px 15px rgba(39, 174, 96, 0.15);
         }
 
-        /* Error Box */
-        .error-box {
-            margin-top: 15px;
-            padding: 15px;
-            border-radius: 10px;
-            background: #fdecea;
-            border: 2px solid #e74c3c;
-            color: #c0392b;
+        .btn-predict:hover {
+            background: #14532d;
+        }
+
+        .btn-reset {
+            border-radius: 12px;
             font-weight: 600;
+        }
+
+        /* Crop Tips */
+
+        .tip-card {
+            background: #ecfdf5;
+            border-radius: 15px;
+            padding: 15px;
+            border-left: 4px solid #16a34a;
+            height: 100%;
+        }
+
+        .tip-card h6 {
+            color: #166534;
+            font-weight: 700;
+        }
+
+        /* Result & Error */
+
+        .result-box {
+            display: none;
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            border-radius: 18px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .error-box {
+            background: #fef2f2;
+            border-left: 5px solid #dc2626;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        footer {
+            background: #14532d;
+            color: white;
+            text-align: center;
+            padding: 18px;
+            margin-top: 40px;
+        }
+
+        @media(max-width:768px) {
+            .dashboard-header {
+                text-align: center;
+            }
         }
     </style>
 </head>
 
 <body>
-    <div class="prediction-card">
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h2>Welcome, {{ session['user'] }} 👋</h2>
-            <a href="{{ url_for('logout') }}" class="btn btn-danger">Logout</a>
+
+    <!-- Navbar -->
+
+    <nav class="navbar navbar-expand-lg">
+        <div class="container">
+
+            <a class="navbar-brand" href="#">
+                🌾 Smart Agriculture
+            </a>
+
+            <button class="navbar-toggler bg-light" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menu">
+
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('home') }}">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('logout') }}">Logout</a>
+                    </li>
+
+                </ul>
+
+            </div>
+
         </div>
-        <hr>
-        <h3>🌱 Enter Crop Details</h3>
-        <form method="POST">
-            <label>Nitrogen (0–200):</label>
-            <input type="number" name="N" min="0" max="200" step="1" placeholder="Nitrogen (N)" class="form-control mb-3" required>
-            {% if errors.N %}<span style="color:red;">{{ errors.N }}</span>{% endif %}
+    </nav>
 
-            <label>Phosphorus (0–200):</label>
-            <input type="number" name="P" min="0" max="200" step="1" placeholder="Phosphorus (P)" class="form-control mb-3" required>
-            {% if errors.P %}<span style="color:red;">{{ errors.P }}</span>{% endif %}
+    <!-- Dashboard -->
 
-            <label>Potassium (0–200):</label>
-            <input type="number" name="K" min="0" max="200" step="1" placeholder="Potassium (K)" class="form-control mb-3" required>
-            {% if errors.K %}<span style="color:red;">{{ errors.K }}</span>{% endif %}
+    <div class="dashboard">
 
-            <label>Temperature (0–50 °C):</label>
-            <input type="number" name="temperature" min="0" max="50"  step="0.1" placeholder="Temperature (°C)" class="form-control mb-3" required>
-            {% if errors.temperature %}<span style="color:red;">{{ errors.temperature }}</span>{% endif %}
+        <div class="dashboard-header d-flex justify-content-between align-items-center flex-wrap">
 
-            <label>Humidity (0–100 %):</label>
-            <input type="number" name="humidity" min="0" max="100" step="0.1" placeholder="Humidity (%)" class="form-control mb-3" required>
-            {% if errors.humidity %}<span style="color:red;">{{ errors.humidity }}</span>{% endif %}
-
-            <label>pH (0–14):</label>
-            <input type="number" name="ph" min="0" max="14" step="0.1" placeholder="pH Level" class="form-control mb-3" required>
-            {% if errors.ph %}<span style="color:red;">{{ errors.ph }}</span>{% endif %}
-
-            <label>Rainfall (0–300 mm):</label>
-            <input type="number" name="rainfall" min="0" max="300" step="0.1" placeholder="Rainfall (mm)" class="form-control mb-3" required>
-            {% if errors.rainfall %}<span style="color:red;">{{ errors.rainfall }}</span>{% endif %}
-
-            <button type="submit" class="btn btn-primary">🔍 Predict Crop</button>
-        </form>
-
-        <!-- Display errors (like all zeros) -->
-        {% if errors %}
-            <div class="error-box">
-                {% for field, message in errors.items() %}
-                    {{ message }}<br>
-                {% endfor %}
+            <div>
+                <h2>👨‍🌾 Welcome {{ session['user'] }}</h2>
+                <p>AI Based Crop Recommendation Dashboard</p>
             </div>
-        {% endif %}
 
-        <!-- Display prediction -->
-        {% if prediction %}
-            <div class="result-box">
-                🌾 Recommended Crop: <strong>{{ prediction }}</strong>
+            <a href="{{ url_for('logout') }}" class="btn btn-light logout-btn">
+                <i class="bi bi-box-arrow-right"></i> Logout
+            </a>
+
+        </div>
+
+        <div class="container py-4">
+
+            <!-- Soil Information Cards -->
+
+            <h3 class="section-title mb-4">
+                🌿 Soil Nutrient Information
+            </h3>
+
+            <div class="row g-3">
+
+                <div class="col-md-4">
+                    <div class="card info-card p-3">
+                        <i class="bi bi-tree-fill"></i>
+                        <h5>Nitrogen</h5>
+                        <p>Improves green leaf growth and photosynthesis.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card info-card p-3">
+                        <i class="bi bi-droplet-fill"></i>
+                        <h5>Phosphorus</h5>
+                        <p>Helps root development and flowering.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card info-card p-3">
+                        <i class="bi bi-flower2"></i>
+                        <h5>Potassium</h5>
+                        <p>Improves crop quality and disease resistance.</p>
+                    </div>
+                </div>
+
             </div>
-        {% endif %}
 
-        <!-- Flash messages -->
-        {% with messages = get_flashed_messages() %}
+            <hr class="my-4">
+
+            <!-- Prediction Form -->
+
+            <h3 class="section-title mb-4">
+                🌱 Enter Soil & Weather Details
+            </h3>
+
+            <form method="POST" id="predictionForm">
+
+                <div class="row">
+
+                    <!-- Nitrogen -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Nitrogen (0–200)</label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-tree-fill"></i>
+                            </span>
+
+                            <input type="number" name="N" class="form-control" placeholder="Enter Nitrogen Value"
+                                min="0" max="200" required>
+
+                        </div>
+
+                        {% if errors.N %}
+                        <small class="text-danger">{{ errors.N }}</small>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Phosphorus -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Phosphorus (0–200)</label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-droplet-fill"></i>
+                            </span>
+
+                            <input type="number" name="P" class="form-control" placeholder="Enter Phosphorus Value"
+                                min="0" max="200" required>
+
+                        </div>
+
+                        {% if errors.P %}
+                        <small class="text-danger">{{ errors.P }}</small>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Potassium -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Potassium (0–200)</label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-flower2"></i>
+                            </span>
+
+                            <input type="number" name="K" class="form-control" placeholder="Enter Potassium Value"
+                                min="0" max="200" required>
+
+                        </div>
+
+                        {% if errors.K %}
+                        <small class="text-danger">{{ errors.K }}</small>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Temperature -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Temperature (°C)</label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-thermometer-half"></i>
+                            </span>
+
+                            <input type="number" name="temperature" step="0.1" min="0" max="50" class="form-control"
+                                placeholder="Example: 25.5" required>
+
+                        </div>
+
+                        {% if errors.temperature %}
+                        <small class="text-danger">{{ errors.temperature }}</small>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Humidity -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Humidity (%)</label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-cloud-rain-fill"></i>
+                            </span>
+
+                            <input type="number" name="humidity" step="0.1" min="0" max="100" class="form-control"
+                                placeholder="Example: 80" required>
+
+                        </div>
+
+                        {% if errors.humidity %}
+                        <small class="text-danger">{{ errors.humidity }}</small>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- PH -->
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Soil pH</label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-beaker-fill"></i>
+                            </span>
+
+                            <input type="number" name="ph" step="0.1" min="0" max="14" class="form-control"
+                                placeholder="Example: 6.5" required>
+
+                        </div>
+
+                        {% if errors.ph %}
+                        <small class="text-danger">{{ errors.ph }}</small>
+                        {% endif %}
+
+                    </div>
+
+                    <!-- Rainfall -->
+
+                    <div class="col-md-12 mb-4">
+
+                        <label>Rainfall (mm)</label>
+
+                        <div class="input-group">
+
+                            <span class="input-group-text">
+                                <i class="bi bi-cloud-rain-heavy-fill"></i>
+                            </span>
+
+                            <input type="number" name="rainfall" step="0.1" min="0" max="300" class="form-control"
+                                placeholder="Example: 150" required>
+
+                        </div>
+
+                        {% if errors.rainfall %}
+                        <small class="text-danger">{{ errors.rainfall }}</small>
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <button class="btn btn-predict w-100" type="submit">
+                            🔍 Predict Crop
+                        </button>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <button class="btn btn-outline-success btn-reset w-100" type="reset">
+                            ♻ Reset Values
+                        </button>
+                    </div>
+
+                </div>
+
+            </form>
+
+            <!-- Error Messages -->
+            {% if errors %}
+            <div class="error-box mt-4">
+                <h5 class="text-danger mb-2">
+                    <i class="bi bi-exclamation-triangle-fill"></i> Input Errors
+                </h5>
+
+                <ul class="mb-0">
+                    {% for field, message in errors.items() %}
+                    <li>{{ message }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+
+            <!-- Prediction Result -->
+            {% if prediction %}
+            <div class="result-box mt-4" style="display:block;">
+
+                <div class="text-center mb-3">
+                    <i class="bi bi-check-circle-fill text-success" style="font-size:70px;"></i>
+                </div>
+
+                <h2 class="text-success fw-bold">
+                    🌾 Recommended Crop
+                </h2>
+
+                <h1 class="display-4 text-success fw-bold text-capitalize">
+                    {{ prediction }}
+                </h1>
+
+                <p class="lead mt-3">
+                    Based on your soil nutrients (NPK), temperature, humidity, rainfall and soil pH,
+                    <strong>{{ prediction }}</strong> is the most suitable crop for cultivation.
+                </p>
+
+                <div class="alert alert-success mt-3">
+                    <strong>Recommendation:</strong> This crop is suitable according to the values you entered.
+                </div>
+
+            </div>
+            {% endif %}
+
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages() %}
             {% if messages %}
-            <div class="container mt-3">
+            <div class="mt-4">
                 {% for message in messages %}
-                <div class="alert alert-info alert-dismissible fade show" role="alert">
+                <div class="alert alert-success alert-dismissible fade show">
+                    <i class="bi bi-check-circle-fill"></i>
                     {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+
+                    <button class="btn-close" data-bs-dismiss="alert"></button>
                 </div>
                 {% endfor %}
             </div>
             {% endif %}
-        {% endwith %}
+            {% endwith %}
+
+            <hr class="my-5">
+
+            <!-- Smart Farming Tips -->
+            <h3 class="section-title text-center mb-4">
+                🌱 Smart Farming Tips
+            </h3>
+
+            <div class="row g-4">
+
+                <div class="col-md-4">
+                    <div class="tip-card">
+                        <h6>🌿 Soil Testing</h6>
+                        <p class="mb-0">
+                            Always test soil nutrients before sowing crops for better productivity.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="tip-card">
+                        <h6>💧 Water Management</h6>
+                        <p class="mb-0">
+                            Use drip irrigation to reduce water wastage and improve crop yield.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="tip-card">
+                        <h6>🌾 Organic Farming</h6>
+                        <p class="mb-0">
+                            Compost and organic fertilizers improve soil fertility naturally.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="my-5">
+
+            <!-- Crop Guide -->
+            <h3 class="section-title text-center mb-4">
+                🌾 Popular Crop Guide
+            </h3>
+
+            <div class="row g-4">
+
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="{{ url_for('static', filename='images/wheat.jfif') }}" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Wheat</h5>
+                            <small>Rabi Crop</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="{{ url_for('static', filename='images/rice.jfif') }}" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Rice</h5>
+                            <small>Kharif Crop</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="{{ url_for('static', filename='images/maize.jfif') }}" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Maize</h5>
+                            <small>Kharif/Rabi</small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <div class="card h-100 shadow-sm border-0">
+                        <img src="{{ url_for('static', filename='images/cotton.jfif') }}" class="card-img-top">
+                        <div class="card-body text-center">
+                            <h5>Cotton</h5>
+                            <small>Kharif Crop</small>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <hr class="my-5">
+
+            <!-- FAQ -->
+            <h3 class="section-title text-center mb-4">
+                ❓ Frequently Asked Questions
+            </h3>
+
+            <div class="accordion" id="faqAccordion">
+
+                <div class="accordion-item">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                            What is Crop Recommendation?
+                        </button>
+                    </h2>
+
+                    <div id="faq1" class="accordion-collapse collapse show">
+                        <div class="accordion-body">
+                            The system predicts the best crop using Nitrogen,
+                            Phosphorus, Potassium, Temperature, Humidity,
+                            Soil pH, and Rainfall values.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq2">
+                            Why is Soil pH important?
+                        </button>
+                    </h2>
+
+                    <div id="faq2" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            Soil pH controls nutrient availability and directly affects crop growth.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="accordion-item">
+
+                    <h2 class="accordion-header">
+                        <button class="accordion-button collapsed" data-bs-toggle="collapse" data-bs-target="#faq3">
+                            Why are NPK values required?
+                        </button>
+                    </h2>
+
+                    <div id="faq3" class="accordion-collapse collapse">
+                        <div class="accordion-body">
+                            Nitrogen, Phosphorus and Potassium are the primary nutrients used
+                            by the machine learning model for prediction.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
     </div>
 
+    <!-- Footer -->
+    <footer>
+        <h5>🌾 Smart Agriculture Management System</h5>
+
+        <p class="mb-1">
+            AI Based Crop Recommendation using Flask, Machine Learning and Bootstrap.
+        </p>
+
+        <small>
+            © 2026 Smart Agriculture | Developed by Deepak
+        </small>
+    </footer>
+
+    <!-- Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Loading Animation -->
+    <script>
+        const form = document.getElementById("predictionForm");
+
+        form.addEventListener("submit", function () {
+
+            const btn = document.querySelector(".btn-predict");
+
+            btn.innerHTML = `
+        <span class="spinner-border spinner-border-sm"></span>
+        Predicting...
+    `;
+
+            btn.disabled = true;
+
+        });
+    </script>
+
 </body>
 
 </html>

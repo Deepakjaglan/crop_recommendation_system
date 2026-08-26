@@ -2,189 +2,516 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Home - Crop Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Agriculture Management System</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/414/414927.png" type="image/png"> <!-- Agriculture Icon -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
     <style>
-        /* Body and background image */
-        body {
-            background: url('../static/images/background.jpg') no-repeat center center fixed;
-            background-size: cover;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            position: relative;
+        body{
+            font-family:'Segoe UI',sans-serif;
+            background:#f5fff5;
         }
 
-        /* Overlay for readability */
-        body::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.35); /* semi-transparent overlay */
-            z-index: 0;
+        /* Navbar */
+        .navbar{
+            background:#1B5E20;
+        }
+        .navbar-brand,.nav-link{
+            color:white !important;
+            font-weight:600;
         }
 
-        /* Header */
-        header {
-            background-color: rgba(41, 128, 185, 0.9);
-            color: white;
-            padding: 15px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            position: relative;
-            z-index: 1;
+        /* Hero */
+        .hero{
+            background:linear-gradient(rgba(0,80,0,.55),rgba(0,80,0,.55)),
+            url("{{ url_for('static', filename='images/background.jpg') }}") center/cover;
+            min-height:90vh;
+            display:flex;
+            align-items:center;
+            color:white;
         }
 
-        header h3 {
-            margin: 0;
-            font-weight: 700;
-            display: flex;
-            align-items: center;
-            gap: 10px;
+        .hero h1{
+            font-size:55px;
+            font-weight:800;
         }
 
-        header nav a {
-            color: white;
-            margin-left: 20px;
-            text-decoration: none;
-            font-weight: 500;
-            transition: 0.3s;
+        .hero img{
+            border-radius:20px;
+            box-shadow:0 10px 25px rgba(0,0,0,.4);
         }
 
-        header nav a:hover {
-            text-decoration: underline;
+        .btn-success{
+            background:#2E7D32;
+            border:none;
         }
 
-        /* Center welcome box */
-        .welcome-box {
-            background: rgba(255, 255, 255, 0.95); /* slightly transparent white */
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.25);
-            text-align: center;
-            max-width: 700px;
-            width: 100%;
-            margin: 80px auto;
-            position: relative;
-            z-index: 1;
+        /* Cards */
+        .service-card,.crop-card{
+            transition:.4s;
+            border:none;
+            box-shadow:0 6px 18px rgba(0,0,0,.15);
+            border-radius:18px;
         }
 
-        .welcome-box h1 {
-            font-weight: 700;
-            color: #2c3e50;
-            margin-bottom: 15px;
+        .service-card:hover,
+        .crop-card:hover{
+            transform:translateY(-8px);
         }
 
-        .welcome-box p {
-            font-size: 1.1rem;
-            color: #555;
-            margin-bottom: 30px;
+        .service-card img,
+        .crop-card img{
+            height:200px;
+            object-fit:cover;
+            border-radius:18px 18px 0 0;
         }
 
-        .welcome-box img {
-            width: 50%;
-            border-radius: 12px;
-            margin-bottom: 25px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        /* Stats */
+        .stats{
+            background:#2E7D32;
+            color:white;
         }
 
-        /* Buttons */
-        .btn-custom {
-            font-size: 1.1rem;
-            font-weight: 600;
-            padding: 12px 30px;
-            border-radius: 8px;
-            transition: all 0.3s ease;
+        .stats h2{
+            font-size:45px;
+            font-weight:bold;
         }
 
-        .btn-primary {
-            background-color: #2980b9;
-            border: none;
+        /* CTA */
+        .cta{
+            background:linear-gradient(90deg,#1B5E20,#43A047);
+            color:white;
+            border-radius:20px;
         }
 
-        .btn-primary:hover {
-            background-color: #1c5980;
-            transform: scale(1.05);
+        footer{
+            background:#1B4332;
+            color:white;
+            padding:35px;
+            margin-top:50px;
         }
 
-        .btn-success {
-            background-color: #27ae60;
-            border: none;
+        .section-title{
+            color:#1B5E20;
+            font-weight:700;
         }
-
-        .btn-success:hover {
-            background-color: #1e8449;
-            transform: scale(1.05);
-        }
-
-        /* Footer */
-        footer {
-            background-color: rgba(44, 62, 80, 0.9);
-            color: white;
-            padding: 20px 30px;
-            text-align: center;
-            margin-top: auto;
-            box-shadow: 0 -4px 8px rgba(0,0,0,0.1);
-            position: relative;
-            z-index: 1;
-        }
-      
     </style>
 </head>
+
 <body>
 
-    <!-- Header -->
-    <header>
-        <h3>
-            <img src="https://cdn-icons-png.flaticon.com/512/414/414927.png" width="35" alt="Agriculture Icon">
-            Crop Prediction System
-        </h3>
-        <nav>
-            <a href="{{ url_for('home') }}">Home</a>
-            <a href="{{ url_for('login') }}">Login</a>
-            <a href="{{ url_for('register') }}">Register</a>
-        </nav>
-    </header>
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg sticky-top">
+<div class="container">
 
-    <!-- Main Welcome Box -->
-    <div class="welcome-box">
-        <!-- Single Agriculture Image -->
-        <img src="../static/images/wheat.jpg" alt="High-Quality Agriculture Image">
-        
-        <h1>🌱 Welcome to Crop Prediction System</h1>
-        <p>Login or Register to continue and explore crop recommendations.</p>
-        
-        <div class="d-flex justify-content-center gap-3 mb-3">
-            <a href="{{ url_for('login') }}" class="btn btn-primary btn-custom">Login</a>
-            <a href="{{ url_for('register') }}" class="btn btn-success btn-custom">Register</a>
-        </div>
+<a class="navbar-brand" href="#">
+🌾 Smart Agriculture
+</a>
 
-        {% with messages = get_flashed_messages() %}
-            {% if messages %}
-                <div class="container mt-3">
-                {% for message in messages %}
-                    <div class="alert alert-info alert-dismissible fade show" role="alert">
-                    {{ message }}
-                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                    </div>
-                {% endfor %}
-                </div>
-            {% endif %}
-            {% endwith %}
-    </div>
+<button class="navbar-toggler bg-white" data-bs-toggle="collapse" data-bs-target="#menu">
+<span class="navbar-toggler-icon"></span>
+</button>
 
-    <!-- Footer -->
-    <footer>
-        &copy; 2025 Crop Prediction | All Rights Reserved
-    </footer>
+<div class="collapse navbar-collapse" id="menu">
+<ul class="navbar-nav ms-auto">
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('home') }}">Home</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('login') }}">Login</a>
+</li>
+
+<li class="nav-item">
+<a class="nav-link" href="{{ url_for('register') }}">Register</a>
+</li>
+
+</ul>
+</div>
+
+</div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+
+<div class="container">
+<div class="row align-items-center">
+
+<div class="col-lg-6">
+
+<h1>Smart Agriculture Management System</h1>
+
+<p class="lead my-4">
+Predict the best crop for your land using Machine Learning,
+Weather Forecasting, Soil Health and Fertilizer Recommendation.
+</p>
+
+<a href="{{ url_for('login') }}" class="btn btn-success btn-lg me-3">
+<i class="bi bi-box-arrow-in-right"></i> Login
+</a>
+
+<a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg">
+<i class="bi bi-person-plus-fill"></i> Register
+</a>
+
+</div>
+
+<div class="col-lg-6 text-center">
+
+<img src="{{ url_for('static', filename='images/farmer.jfif') }}"
+class="img-fluid w-100">
+
+</div>
+
+</div>
+</div>
+
+</section>
+
+<!-- About -->
+<section class="container py-5">
+
+<div class="row align-items-center">
+
+<div class="col-md-6">
+<img src="{{ url_for('static', filename='images/agriculture.jfif') }}"
+class="img-fluid rounded shadow">
+</div>
+
+<div class="col-md-6">
+<h2 class="section-title">About Smart Agriculture</h2>
+
+<p>
+This project helps farmers select suitable crops using environmental and soil conditions.
+It combines Flask, Machine Learning, Weather APIs and modern agriculture knowledge.
+</p>
+
+<ul>
+<li>🌱 AI Crop Prediction</li>
+<li>🌦 Weather Information</li>
+<li>🧪 Fertilizer Guide</li>
+<li>🌿 Soil Health Analysis</li>
+<li>📚 Crop Information</li>
+</ul>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Services -->
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="text-center section-title mb-5">
+Our Agriculture Services
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="card service-card h-100">
+
+<img src="{{ url_for('static', filename='images/wheat.jfif') }}">
+
+<div class="card-body text-center">
+
+<h5>Crop Recommendation</h5>
+
+<p>Predict the best crop using soil nutrients and weather conditions.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card service-card h-100">
+
+<img src="{{ url_for('static', filename='images/wheather.jfif') }}">
+
+<div class="card-body text-center">
+
+<h5>Weather Forecast</h5>
+
+<p>Temperature, Humidity, Rainfall and Wind Speed information.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card service-card h-100">
+
+<img src="{{ url_for('static', filename='images/soil.jfif') }}">
+
+<div class="card-body text-center">
+
+<h5>Soil Health</h5>
+
+<p>Understand NPK nutrients and pH values for better farming.</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card service-card h-100">
+
+<img src="{{ url_for('static', filename='images/fertilizer.jfif') }}">
+
+<div class="card-body text-center">
+
+<h5>Fertilizer Guide</h5>
+
+<p>Choose the correct fertilizer according to soil nutrient levels.</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Popular Crops -->
+<section class="container py-5">
+
+<h2 class="text-center section-title mb-5">
+Popular Crops in India
+</h2>
+
+<div class="row g-4">
+
+{% for crop,image in [
+('Wheat','wheat.jfif'),
+('Rice','rice.jfif'),
+('Cotton','cotton.jfif'),
+('Maize','maize.jfif')
+] %}
+
+<div class="col-md-3">
+
+<div class="card crop-card">
+
+<img src="{{ url_for('static', filename='images/' + image) }}">
+
+<div class="card-body text-center">
+
+<h5>{{ crop }}</h5>
+
+<p>Healthy crop cultivation and farming guidance.</p>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</section>
+
+<!-- Why Choose -->
+<section class="py-5 bg-light">
+
+<div class="container">
+
+<h2 class="text-center section-title mb-5">
+Why Choose Smart Agriculture?
+</h2>
+
+<div class="row text-center g-4">
+
+<div class="col-md-3">
+<i class="bi bi-cloud-rain-fill text-success display-4"></i>
+<h5 class="mt-3">Live Weather</h5>
+</div>
+
+<div class="col-md-3">
+<i class="bi bi-tree-fill text-success display-4"></i>
+<h5 class="mt-3">Healthy Farming</h5>
+</div>
+
+<div class="col-md-3">
+<i class="bi bi-droplet-half text-success display-4"></i>
+<h5 class="mt-3">Water Management</h5>
+</div>
+
+<div class="col-md-3">
+<i class="bi bi-robot text-success display-4"></i>
+<h5 class="mt-3">AI Prediction</h5>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Statistics -->
+<section class="stats py-5">
+
+<div class="container text-center">
+
+<div class="row">
+
+<div class="col-md-3">
+<h2>12+</h2>
+<p>Crop Categories</p>
+</div>
+
+<div class="col-md-3">
+<h2>24/7</h2>
+<p>Weather Updates</p>
+</div>
+
+<div class="col-md-3">
+<h2>100%</h2>
+<p>Responsive Website</p>
+</div>
+
+<div class="col-md-3">
+<h2>AI</h2>
+<p>Crop Prediction</p>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- Farming Tips -->
+<section class="container py-5">
+
+<h2 class="text-center section-title mb-5">
+Daily Farming Tips
+</h2>
+
+<div class="row g-4">
+
+<div class="col-md-4">
+<div class="card service-card h-100 p-3">
+<h5>🌱 Soil Testing</h5>
+<p>Always test soil nutrients before sowing crops.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card service-card h-100 p-3">
+<h5>💧 Irrigation</h5>
+<p>Use drip irrigation to save water and improve productivity.</p>
+</div>
+</div>
+
+<div class="col-md-4">
+<div class="card service-card h-100 p-3">
+<h5>🌿 Organic Farming</h5>
+<p>Use compost and organic fertilizers for healthy crops.</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- CTA -->
+<section class="container py-5">
+
+<div class="cta text-center p-5">
+
+<h2 class="fw-bold">
+Ready to Predict Your Best Crop?
+</h2>
+
+<p class="lead">
+Login and start using AI-powered crop prediction for better farming decisions.
+</p>
+
+<a href="{{ url_for('login') }}" class="btn btn-light btn-lg">
+Start Prediction
+</a>
+
+</div>
+
+</section>
+
+<!-- Flash Messages -->
+<div class="container mt-4">
+{% with messages=get_flashed_messages() %}
+{% if messages %}
+{% for message in messages %}
+<div class="alert alert-success alert-dismissible fade show">
+{{ message }}
+<button class="btn-close" data-bs-dismiss="alert"></button>
+</div>
+{% endfor %}
+{% endif %}
+{% endwith %}
+</div>
+
+<!-- Footer -->
+<footer>
+
+<div class="container">
+
+<div class="row">
+
+<div class="col-md-4">
+<h4>🌾 Smart Agriculture</h4>
+<p>AI-powered farming platform built using Flask, HTML, CSS, JavaScript and Machine Learning.</p>
+</div>
+
+<div class="col-md-4">
+<h5>Quick Links</h5>
+<p>Home</p>
+<p>Login</p>
+<p>Register</p>
+<p>Crop Prediction</p>
+</div>
+
+<div class="col-md-4">
+<h5>Contact</h5>
+<p>📧 smartagriculture@gmail.com</p>
+<p>📍 Jind, Haryana, India</p>
+<p>📞 +91 XXXXX XXXXX</p>
+</div>
+
+</div>
+
+<hr class="border-light">
+
+<p class="text-center mb-0">
+© 2026 Smart Agriculture Management System | Made with ❤️ by Deepak
+</p>
+
+</div>
+
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
 </body>
 </html>

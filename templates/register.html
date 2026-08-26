@@ -1,132 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>Register - Crop Prediction</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Smart Agriculture</title>
+
+    <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
     <style>
-        /* Background */
-        body {
-            background: url(" {{url_for('static', filename='images/background_register.jpg')}} ") no-repeat center center fixed;
-            background-size: cover;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            position: relative;
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
         }
 
-        /* Register Box */
-        .register-box {
-            background: rgba(255, 255, 255, 0.9);
-            padding: 40px;
-            border-radius: 15px;
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-            width: 100%;
-            max-width: 420px;
-            z-index: 1;
-            position: relative;
+        body{
+            background:linear-gradient(rgba(0,80,0,.55),rgba(0,80,0,.55)),
+            url("{{ url_for('static', filename='images/background_register.jpg') }}")
+            center/cover no-repeat fixed;
+
+            font-family:'Segoe UI',sans-serif;
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:20px;
         }
 
+        /* Register Card */
 
-        /* Heading */
-        .register-box h2 {
-            text-align: center;
-            margin-bottom: 25px;
-            font-weight: 700;
-            color: #2c3e50;
+        .register-card{
+            width:100%;
+            max-width:460px;
+            background:rgba(255,255,255,.15);
+            backdrop-filter:blur(15px);
+            border-radius:25px;
+            padding:35px;
+            color:white;
+            border:1px solid rgba(255,255,255,.3);
+            box-shadow:0 10px 30px rgba(0,0,0,.35);
+            animation:fadeIn .8s ease;
         }
 
-        /* Labels */
-        .form-label {
-            font-weight: 600;
-            color: #34495e;
+        @keyframes fadeIn{
+            from{
+                opacity:0;
+                transform:translateY(25px);
+            }
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
         }
 
-        /* Inputs */
-        .form-control {
-            border-radius: 8px;
-            padding: 12px;
-            border: 1px solid #ddd;
-            transition: border-color 0.3s ease;
+        .logo{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            border:3px solid white;
+            object-fit:cover;
+            margin-bottom:15px;
         }
 
-        .form-control:focus {
-            border-color: #27ae60;
-            box-shadow: 0 0 8px rgba(39, 174, 96, 0.3);
+        h2{
+            font-weight:700;
         }
 
-        /* Button */
-        .btn-success {
-            background-color: #27ae60;
-            border: none;
-            font-weight: 600;
-            padding: 12px;
-            border-radius: 8px;
-            width: 100%;
-            transition: background-color 0.3s ease, transform 0.2s ease;
+        .subtitle{
+            color:#E8F5E9;
+            font-size:15px;
+            margin-bottom:20px;
         }
 
-        .btn-success:hover {
-            background-color: #1e8449;
-            transform: scale(1.05);
+        .form-label{
+            color:white;
+            font-weight:600;
         }
 
-        /* Login Link */
-        .login-link {
-            display: block;
-            margin-top: 15px;
-            text-align: center;
-            font-size: 0.95rem;
+        .input-group-text{
+            background:#2E7D32;
+            color:white;
+            border:none;
         }
 
-        .login-link a {
-            text-decoration: none;
-            font-weight: 600;
-            color: #27ae60;
+        .form-control{
+            border:none;
+            padding:12px;
         }
 
-        .login-link a:hover {
-            text-decoration: underline;
+        .form-control:focus{
+            box-shadow:none;
+            border:2px solid #2ECC71;
+        }
+
+        .btn-register{
+            width:100%;
+            padding:12px;
+            border-radius:10px;
+            background:#2ECC71;
+            color:white;
+            font-weight:600;
+            transition:.3s;
+            border:none;
+        }
+
+        .btn-register:hover{
+            background:#1B5E20;
+            transform:translateY(-2px);
+        }
+
+        .login-link{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .login-link a{
+            color:#FFF59D;
+            text-decoration:none;
+            font-weight:600;
+        }
+
+        .login-link a:hover{
+            text-decoration:underline;
+        }
+
+        .strength{
+            font-size:14px;
+            margin-top:5px;
+        }
+
+        .alert{
+            border-radius:10px;
         }
     </style>
 </head>
 
 <body>
-    <div class="register-box">
-        <h2>📝 Create Account</h2>
-        <form method="POST">
-            <div class="mb-3">
-                <label class="form-label">Username</label>
-                <input type="text" name="username" class="form-control" required>
-            </div>
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-control" required>
-            </div>
-            <button type="submit" class="btn btn-success">Register</button>
-        </form>
-        <div class="login-link">
-            <p>Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
-        </div>
-        {% with messages = get_flashed_messages() %}
+
+<div class="register-card text-center">
+
+    <!-- Logo -->
+
+    <img src="{{ url_for('static', filename='images/farmer_logo.jfif') }}"
+         class="logo"
+         alt="Farmer Logo">
+
+    <h2>🌾 Smart Agriculture</h2>
+
+    <p class="subtitle">
+        Create your account to access AI Crop Recommendation and Smart Farming Services.
+    </p>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages() %}
         {% if messages %}
-        <div class="container mt-3">
             {% for message in messages %}
-            <div class="alert alert-info alert-dismissible fade show" role="alert">
+            <div class="alert alert-warning alert-dismissible fade show">
                 {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                <button class="btn-close" data-bs-dismiss="alert"></button>
             </div>
             {% endfor %}
-        </div>
         {% endif %}
-        {% endwith %}
+    {% endwith %}
 
+    <!-- Register Form -->
+
+    <form method="POST">
+
+        <!-- Username -->
+
+        <div class="mb-3 text-start">
+
+            <label class="form-label">Username</label>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+                    <i class="bi bi-person-fill"></i>
+                </span>
+
+                <input type="text"
+                       name="username"
+                       class="form-control"
+                       placeholder="Enter Username"
+                       required>
+
+            </div>
+
+        </div>
+
+        <!-- Password -->
+
+        <div class="mb-3 text-start">
+
+            <label class="form-label">Password</label>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+                    <i class="bi bi-lock-fill"></i>
+                </span>
+
+                <input type="password"
+                       name="password"
+                       id="password"
+                       class="form-control"
+                       placeholder="Enter Password"
+                       required>
+
+                <button class="btn btn-light" type="button" onclick="togglePassword('password','eye1')">
+                    <i class="bi bi-eye-fill" id="eye1"></i>
+                </button>
+
+            </div>
+
+            <div id="strength" class="strength"></div>
+
+        </div>
+
+        <!-- Confirm Password -->
+
+        <div class="mb-3 text-start">
+
+            <label class="form-label">Confirm Password</label>
+
+            <div class="input-group">
+
+                <span class="input-group-text">
+                    <i class="bi bi-shield-lock-fill"></i>
+                </span>
+
+                <input type="password"
+                       id="confirmPassword"
+                       class="form-control"
+                       placeholder="Confirm Password"
+                       required>
+
+                <button class="btn btn-light" type="button" onclick="togglePassword('confirmPassword','eye2')">
+                    <i class="bi bi-eye-fill" id="eye2"></i>
+                </button>
+
+            </div>
+
+            <small id="matchMessage"></small>
+
+        </div>
+
+        <!-- Register Button -->
+
+        <button type="submit" class="btn btn-register">
+            <i class="bi bi-person-plus-fill"></i>
+            Create Account
+        </button>
+
+    </form>
+
+    <!-- Login Link -->
+
+    <div class="login-link">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Login Here</a>
+
+        <br><br>
+
+        <a href="{{ url_for('home') }}">
+            <i class="bi bi-house-fill"></i>
+            Back to Home
+        </a>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function togglePassword(inputId, eyeId){
+
+    let input=document.getElementById(inputId);
+    let eye=document.getElementById(eyeId);
+
+    if(input.type==="password"){
+        input.type="text";
+        eye.className="bi bi-eye-slash-fill";
+    }else{
+        input.type="password";
+        eye.className="bi bi-eye-fill";
+    }
+
+}
+
+/* Password Strength */
+
+const password=document.getElementById("password");
+const strength=document.getElementById("strength");
+
+password.addEventListener("keyup",function(){
+
+    let value=password.value;
+
+    if(value.length<6){
+        strength.innerHTML="🔴 Weak Password";
+        strength.style.color="#ff8080";
+    }
+    else if(value.length<10){
+        strength.innerHTML="🟡 Medium Password";
+        strength.style.color="#ffe082";
+    }
+    else{
+        strength.innerHTML="🟢 Strong Password";
+        strength.style.color="#b9f6ca";
+    }
+
+});
+
+/* Confirm Password */
+
+const confirmPassword=document.getElementById("confirmPassword");
+const match=document.getElementById("matchMessage");
+
+confirmPassword.addEventListener("keyup",function(){
+
+    if(confirmPassword.value===password.value){
+        match.innerHTML="✅ Password Matched";
+        match.style.color="#b9f6ca";
+    }else{
+        match.innerHTML="❌ Password Not Matched";
+        match.style.color="#ff8080";
+    }
+
+});
+
+</script>
 
 </body>
-
 </html>
